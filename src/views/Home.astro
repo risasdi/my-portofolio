@@ -12,10 +12,10 @@ const t = translations[lang];
 <section id="profile" class="hero relative">
   <p class="index">00 — {t.profile}</p>
   <p class="mobile availability">{t.status}</p>
-  <h1 class="font-semibold">{me.role.web} <br class="mobile" />&amp; <br class="desktop" />{me.role.ai} <br class="mobile" />{me.role.builder}</h1>
+  <h1 class="font-semibold">{me.role}</h1>
   <Arrow down />
   <div class="swiss hero-summary items-center">
-    <p class="lead half text-secondary"><span class="desktop">{t.bio}</span><span class="mobile">{t.mobileBio}</span></p>
+    <p class="lead half text-secondary">{t.bio}</p>
     <div class="half actions flex">
       <a class="button solid" href={pageUrl(lang, 'case-study')}>{t.read}<Arrow right /></a>
       <a class="button outline-button" href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer">{t.chat}<Arrow /></a>

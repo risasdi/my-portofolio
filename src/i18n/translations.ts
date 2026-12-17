@@ -6,7 +6,7 @@ export const identity = {
   cv: '/CV-Risas-Daud-Ibrahim.pdf',
   project: 'Nusantara Indah Property',
   domain: 'nusantaraindahproperty.my.id',
-  role: { web: 'Web Developer', ai: 'AI Product', builder: 'Builder' },
+  role: 'Digital Marketing Specialist & Full-Stack Web Developer',
   builder: 'UTM & WA Lead Link Builder',
   credit: 'Built with Astro',
 };
@@ -87,12 +87,17 @@ const builder = {
   campaign: 'Campaign', copy: 'Copy Link', test: 'Test Link', preview: 'Live preview URL',
 };
 
+const bio = {
+  en: 'Combining paid ads, conversion tracking, and modern engineering to build websites and AI products that turn clicks into conversations on WhatsApp.',
+  id: 'Menggabungkan iklan berbayar, pelacakan konversi, dan pengembangan web modern untuk membangun situs serta produk AI yang mengubah klik menjadi percakapan di WhatsApp.',
+};
+
 const en = {
   ...common,
   seo: {
     home: {
-      title: 'Risas Daud Ibrahim — Web Developer & AI Product Builder',
-      description: 'Explore the work of Risas Daud Ibrahim, a Bandung-based developer building websites and AI products for digital marketing teams.',
+      title: `${identity.name} — ${identity.role}`,
+      description: bio.en,
     },
     'case-study': {
       title: 'Nusantara Indah Property Case Study — Risas Daud Ibrahim',
@@ -103,7 +108,7 @@ const en = {
       description: 'Build a campaign URL with UTM tags or create a WhatsApp link with a prefilled message. Preview, test and copy your link in the browser.',
     },
     about: {
-      title: 'About Risas Daud Ibrahim — Approach & Work Experience',
+      title: `About ${identity.name} — ${identity.role}`,
       description: 'Explore my work in full-stack development, digital marketing and AI in Bandung, review my education and certifications or download my CV.',
     },
   },
@@ -121,7 +126,7 @@ const en = {
   ],
   aboutTitle: 'About & Experience',
   experienceTitle: 'Work Experience',
-  approach: 'I’m Risas Daud Ibrahim, a full-stack web developer and digital marketer based in Bandung. My background in paid ads shapes how I build websites, from the promise in an ad to the first message a buyer sends.',
+  approach: `I’m ${identity.name}, a ${identity.role} based in Bandung. My background in paid ads shapes how I build websites, from the promise in an ad to the first message a buyer sends.`,
   principles: [
     ['Conversion-first', 'I start with the action a customer should take. Then I work back through the sales funnel to align the landing page with the ad and decide what to measure.'],
     ['Pragmatic engineering', 'I choose Astro, Next.js, WordPress, Laravel, Java or Rust based on the work at hand. I use AI and vibe coding to prototype quickly, then review and test the code before release.'],
@@ -146,8 +151,7 @@ const en = {
       summary: 'I maintained office computers and diagnosed hardware, operating system and network issues. I also helped the IT team monitor server uptime and manage network cabling.',
     },
   ],
-  bio: 'With a background in digital marketing and paid ads, I build websites and AI products that turn clicks into conversations on WhatsApp.',
-  mobileBio: 'With a background in digital marketing and paid ads, I build websites and AI products that turn clicks into conversations.',
+  bio: bio.en,
   read: 'View Case Study', chat: 'Chat on WhatsApp',
   greeting: 'Hi Risas, I saw your portfolio and would like to discuss a project. Are you available?',
   alt: 'Nusantara Indah Property homepage with a featured Bandung home and mortgage calculator',
@@ -193,8 +197,8 @@ const id: typeof en = {
   language: 'Bahasa', nav: 'Navigasi utama', skip: 'Lewati ke konten',
   seo: {
     home: {
-      title: 'Risas Daud Ibrahim — Pengembang Web & Produk AI di Bandung',
-      description: 'Portofolio Risas Daud Ibrahim. Jelajahi studi kasus pemasaran properti, alat pembuat tautan iklan, dan pengalaman saya membangun web dan produk AI.',
+      title: `Portofolio ${identity.name} — ${identity.role}`,
+      description: bio.id,
     },
     'case-study': {
       title: 'Studi Kasus Nusantara Indah Property — Risas Daud Ibrahim',
@@ -205,7 +209,7 @@ const id: typeof en = {
       description: 'Buat tautan kampanye dengan parameter UTM atau tautan WhatsApp berisi pesan pembuka. Periksa dan salin hasilnya langsung di browser.',
     },
     about: {
-      title: 'Tentang Risas Daud Ibrahim — Pendekatan & Pengalaman Kerja',
+      title: `Tentang ${identity.name} — ${identity.role}`,
       description: 'Kenali pengalaman saya dalam pengembangan web, digital marketing, dan AI. Lihat riwayat pendidikan, sertifikasi, dan unduh CV saya.',
     },
   },
@@ -223,7 +227,7 @@ const id: typeof en = {
   ],
   aboutTitle: 'Tentang Saya & Pengalaman',
   experienceTitle: 'Pengalaman Kerja',
-  approach: 'Saya Risas Daud Ibrahim, pengembang web full-stack dan praktisi digital marketing di Bandung. Pengalaman mengelola iklan berbayar membentuk cara saya merancang web, dari janji di iklan hingga pesan pertama calon pembeli.',
+  approach: `Saya ${identity.name}, ${identity.role} di Bandung. Pengalaman mengelola iklan berbayar membentuk cara saya merancang web, dari janji di iklan hingga pesan pertama calon pembeli.`,
   principles: [
     ['Conversion-first', 'Saya mulai dari tindakan yang diharapkan dari calon pelanggan. Dari sana saya menelusuri funnel penjualan, menyelaraskan landing page dengan iklan, dan menentukan apa yang perlu diukur.'],
     ['Pragmatic engineering', 'Saya memilih Astro, Next.js, WordPress, Laravel, Java, atau Rust sesuai kebutuhan. AI dan vibe coding mempercepat pembuatan prototipe, lalu saya meninjau dan menguji kode sebelum rilis.'],
@@ -248,8 +252,7 @@ const id: typeof en = {
       summary: 'Saya merawat komputer kantor dan menangani gangguan perangkat keras, sistem operasi, serta jaringan. Saya juga membantu tim TI memantau ketersediaan server dan menata kabel jaringan.',
     },
   ],
-  bio: 'Berlatar belakang digital marketing dan iklan, saya membangun web dan produk AI yang membantu tim mengubah klik iklan menjadi percakapan di WhatsApp.',
-  mobileBio: 'Berlatar belakang digital marketing dan iklan, saya membangun web dan produk AI untuk mengubah klik menjadi percakapan.',
+  bio: bio.id,
   read: 'Lihat Case Study', chat: 'Hubungi via WhatsApp',
   greeting: 'Halo Risas, saya sudah melihat portofolio Anda. Apakah Anda berkenan berdiskusi tentang sebuah proyek?',
   alt: 'Halaman utama Nusantara Indah Property dengan hunian unggulan di Bandung dan simulasi KPR',
