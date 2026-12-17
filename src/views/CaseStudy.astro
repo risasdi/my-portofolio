@@ -1,0 +1,60 @@
+---
+import { identity as me, translations, type Locale } from '../i18n/translations';
+import { pageUrl, whatsappUrl } from '../i18n/routes';
+import Arrow from '../components/Arrow.astro';
+import ProjectImage from '../components/ProjectImage.astro';
+import propertyPreview from '../../docs/assets/nusantaraindahproperty-preview.png';
+import irisPreview from '../../docs/assets/irisofc-preview.png';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = translations[lang];
+const projects = [
+  {
+    name: me.project, domain: me.domain, label: '01 — ' + t.sections[0],
+    preview: propertyPreview, alt: t.alt, metadata: t.metadata, story: t.story,
+  },
+  { ...t.selected, preview: irisPreview },
+];
+---
+{projects.map((project, index) => {
+  const primary = index === 0;
+  const Title = primary ? 'h1' : 'h2';
+  const Heading = primary ? 'h2' : 'h3';
+  return (
+    <article class:list={{ 'selected-project block-section': !primary }}>
+      <div class="page-title">
+        <p class="index">{project.label}</p>
+        <Title>{project.name}</Title>
+      </div>
+      <div class="swiss case-media">
+        <ProjectImage src={project.preview} domain={project.domain} alt={project.alt} priority={primary} />
+        <div class="third">
+          <dl class="border-t">
+            {project.metadata.map(([label, value]) => (
+              <div class="flex justify-between items-center gap-2 border-b border-line">
+                <dt class="text-secondary">{label}</dt>
+                <dd class="font-semibold text-right">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <a class="domain link flex items-center justify-between" href={'https://' + project.domain} target="_blank" rel="noopener noreferrer">
+            {project.domain}<Arrow />
+          </a>
+        </div>
+      </div>
+      <div class="swiss narrative">
+        {project.story.map(([heading, body]) => (
+          <section class="third border-t">
+            <Heading class="font-semibold">{heading}</Heading>
+            <p class="text-secondary">{body}</p>
+          </section>
+        ))}
+      </div>
+    </article>
+  );
+})}
+<nav class="next-actions flex flex-wrap" aria-label={t.nav}>
+  <a class="button solid onward" href={pageUrl(lang, 'mini-app')}>{t.demoCta}<Arrow right /></a>
+  <a class="button outline-button onward" href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer">{t.chat}<Arrow /></a>
+</nav>

@@ -1,0 +1,19 @@
+---
+import type { Copy } from '../i18n/translations';
+interface Props { copy: Copy; compact?: boolean }
+const { copy, compact = false } = Astro.props;
+const { skills, capabilities, summary } = copy;
+---
+<section id="capabilities" class="block-section">
+  <div class="swiss section-heading">
+    <p class="index">03 — {compact ? summary : capabilities}</p>
+    <h2>{capabilities}</h2>
+  </div>
+  <dl class="matrix border-t">
+    {skills.map(([area,list], i) => <div class="swiss border-b border-line items-center">
+      <dt class="contents"><span class="text-accent font-medium">0{i+1}</span><span class="font-semibold">{area}</span></dt>
+      <dd class="text-secondary">{list}</dd>
+    </div>)}
+  </dl>
+  <slot />
+</section>

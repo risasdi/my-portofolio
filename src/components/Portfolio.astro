@@ -1,0 +1,74 @@
+---
+import { getImage } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
+import { pageUrl, whatsappUrl, type Page } from '../i18n/routes';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import mono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
+import preview from '../../docs/assets/nusantaraindahproperty-preview.png';
+import { identity as me, translations, type Locale } from '../i18n/translations';
+import Header from './Header.astro';
+import Arrow from './Arrow.astro';
+import EmailCard from './EmailCard.astro';
+import '../styles/global.css';
+
+interface Props { lang: Locale; page: Page }
+const { lang, page } = Astro.props;
+const t = translations[lang];
+const seo = t.seo[page];
+const absolute = (locale: Locale) => new URL(pageUrl(locale, page), Astro.site);
+const canonical = absolute(lang);
+const whatsapp = whatsappUrl(lang);
+const social = await getImage({src:preview, width:1200, format:'jpeg', quality:85});
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ClientRouter />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin="anonymous" />
+    {page === 'mini-app' && <link rel="preload" href={mono} as="font" type="font/woff2" crossorigin="anonymous" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={absolute('en')} />
+    <link rel="alternate" hreflang="id" href={absolute('id')} />
+    <link rel="alternate" hreflang="x-default" href={absolute('en')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={me.name} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'id_ID'} />
+    <meta property="og:locale:alternate" content={lang === 'en' ? 'id_ID' : 'en_US'} />
+    <meta property="og:image" content={new URL(social.src, Astro.site)} />
+    <meta property="og:image:alt" content={t.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="bg-paper text-ink font-sans">
+    <a class="skip" href="#main">{t.skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="main" class="shell" data-page={page}>
+      {page !== 'home' && <a class="back-link link" href={pageUrl(lang, 'home')}><Arrow left />{t.back}</a>}
+      <slot />
+    </main>
+    <footer id="contact" class="bg-ink text-paper">
+      <div class="shell">
+        <p class="index">04 — {t.sections[3]}</p>
+        <h2>{t.invitation}</h2>
+        <div class="swiss">
+          <a class="half contact bg-paper text-ink" href={whatsapp} target="_blank" rel="noopener noreferrer">
+            <span>{t.wa}<strong>+{me.phone}</strong></span><Arrow />
+          </a>
+          <EmailCard copy={t} />
+        </div>
+        <div class="credits flex items-center justify-between border-t border-secondary">
+          <span>© 2026 {me.name} · Bandung</span>
+          <a class="inline-flex items-center gap-2 font-semibold" href={me.linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn<Arrow /></a>
+          <span>{me.credit}</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

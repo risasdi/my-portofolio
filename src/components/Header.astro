@@ -1,0 +1,50 @@
+---
+import { pageUrl, subpages, type Page } from '../i18n/routes';
+import { identity, translations, type Locale } from '../i18n/translations';
+interface Props { lang: Locale; page: Page }
+const { lang, page } = Astro.props;
+const t = translations[lang];
+---
+<header class="shell">
+  <div class="masthead relative flex items-center border-b">
+    <a class="brand uppercase font-bold" href={pageUrl(lang, 'home')} aria-current={page === 'home' ? 'page' : undefined}>{identity.name}</a>
+    <span class="availability desktop">{t.status}</span>
+    <button class="menu" aria-controls="sections" aria-expanded="false">{t.menu}<i aria-hidden="true"></i></button>
+    <nav id="sections" aria-label={t.nav}>
+      {subpages.map((slug, i) => (
+        <a href={pageUrl(lang, slug)} aria-current={page === slug ? 'page' : undefined} data-astro-prefetch>
+          0{i+1}&nbsp; {t.sections[i]}
+        </a>
+      ))}
+      <a href="#contact">04&nbsp; {t.sections[3]}</a>
+    </nav>
+    <nav class="languages flex items-center font-semibold text-secondary" aria-label={t.language}>
+      {(['en','id'] as const).map((locale, i) => <>
+        {i > 0 && <span aria-hidden="true">/</span>}
+        <a lang={locale} hreflang={locale} href={pageUrl(locale, page)}
+          aria-current={lang === locale ? 'page' : undefined}>{locale.toUpperCase()}</a>
+      </>)}
+    </nav>
+  </div>
+</header>
+<script>
+  // The document survives ClientRouter swaps, but the menu button does not.
+  const menu = () => document.querySelector<HTMLButtonElement>('.menu')!;
+  const close = () => menu().setAttribute('aria-expanded', 'false');
+  document.addEventListener('click', event => {
+    const button = menu();
+    if (button.contains(event.target as Node)) {
+      button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+    } else close();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu().getAttribute('aria-expanded') === 'true') {
+      close();
+      menu().focus();
+    }
+  });
+  document.addEventListener('focusin', event => {
+    if (!(event.target as Element).closest('.masthead')) close();
+  });
+  matchMedia('(min-width: 960px)').addEventListener('change', close);
+</script>

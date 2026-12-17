@@ -1,0 +1,24 @@
+---
+import Portfolio from '../components/Portfolio.astro';
+import Home from '../views/Home.astro';
+import CaseStudy from '../views/CaseStudy.astro';
+import MiniApp from '../views/MiniApp.astro';
+import About from '../views/About.astro';
+import { locales, pages, pageUrl, type Page } from '../i18n/routes';
+import type { Locale } from '../i18n/translations';
+
+export function getStaticPaths() {
+  return locales.flatMap(lang => pages.map(page => ({
+    params: { path: pageUrl(lang, page).slice(1) || undefined },
+    props: { lang, page },
+  })));
+}
+
+interface Props { lang: Locale; page: Page }
+const { lang, page } = Astro.props;
+const views = { home: Home, 'case-study': CaseStudy, 'mini-app': MiniApp, about: About };
+const View = views[page];
+---
+<Portfolio lang={lang} page={page}>
+  <View lang={lang} />
+</Portfolio>

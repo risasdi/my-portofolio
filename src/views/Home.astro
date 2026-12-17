@@ -1,0 +1,50 @@
+---
+import { identity as me, translations, type Locale } from '../i18n/translations';
+import { pageUrl, whatsappUrl } from '../i18n/routes';
+import Arrow from '../components/Arrow.astro';
+import ProjectImage from '../components/ProjectImage.astro';
+import propertyPreview from '../../docs/assets/nusantaraindahproperty-preview.png';
+import Capabilities from '../components/Capabilities.astro';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = translations[lang];
+---
+<section id="profile" class="hero relative">
+  <p class="index">00 — {t.profile}</p>
+  <p class="mobile availability">{t.status}</p>
+  <h1 class="font-semibold">{me.role.web} <br class="mobile" />&amp; <br class="desktop" />{me.role.ai} <br class="mobile" />{me.role.builder}</h1>
+  <Arrow down />
+  <div class="swiss hero-summary items-center">
+    <p class="lead half text-secondary"><span class="desktop">{t.bio}</span><span class="mobile">{t.mobileBio}</span></p>
+    <div class="half actions flex">
+      <a class="button solid" href={pageUrl(lang, 'case-study')}>{t.read}<Arrow right /></a>
+      <a class="button outline-button" href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer">{t.chat}<Arrow /></a>
+    </div>
+  </div>
+</section>
+<section id="case-study" class="block-section">
+  <div class="swiss section-heading">
+    <p class="index">01 — {t.sections[0]}</p>
+    <h2>{me.project}</h2>
+  </div>
+  <div class="swiss teaser">
+    <ProjectImage src={propertyPreview} domain={me.domain} alt={t.alt} thumbnail />
+    <div class="teaser-copy">
+      <p class="role-label">{t.propertyRole}</p>
+      <p class="mt-1 text-sm text-secondary">{t.propertyPeriod}</p>
+      <p class="lead text-secondary">{t.caseSummary}</p>
+      <a class="button solid onward" href={pageUrl(lang, 'case-study')}>{t.caseCta}<Arrow right /></a>
+    </div>
+  </div>
+</section>
+<section id="mini-app" class="block-section">
+  <div class="swiss section-heading">
+    <p class="index">02 — {t.sections[1]}</p>
+    <h2>{me.builder}</h2>
+    <p class="demo-intro text-secondary">{t.demo.intro}</p>
+    <a class="button solid onward" href={pageUrl(lang, 'mini-app')}>{t.demoCta}<Arrow right /></a>
+  </div>
+</section>
+<Capabilities copy={t} compact>
+  <a class="link more-link" href={pageUrl(lang, 'about')}>{t.aboutCta}<Arrow right /></a>
+</Capabilities>

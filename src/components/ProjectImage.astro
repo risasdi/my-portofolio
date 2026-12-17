@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  domain: string;
+  alt: string;
+  thumbnail?: boolean;
+  priority?: boolean;
+}
+const { src, domain, alt, thumbnail = false, priority = false } = Astro.props;
+---
+<a href={'https://' + domain} target="_blank" rel="noopener noreferrer" class="project-image">
+  <Image src={src} alt={alt} widths={[480, 768, 1024, 1440]}
+    sizes={thumbnail
+      ? '(min-width: 1440px) 644px, (min-width: 960px) 45vw, 90vw'
+      : '(min-width: 1440px) 867px, (min-width: 960px) 61vw, 90vw'}
+    format="webp" quality={86} loading={priority ? 'eager' : 'lazy'} class="block w-full h-auto aspect-video" />
+</a>

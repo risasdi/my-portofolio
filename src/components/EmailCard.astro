@@ -1,0 +1,79 @@
+---
+import { identity, type Copy } from '../i18n/translations';
+import Arrow from './Arrow.astro';
+
+interface Props { copy: Copy }
+const { copy } = Astro.props;
+---
+<div class="half relative">
+  <button
+    type="button"
+    class="contact w-full text-left border"
+    id="copy-email"
+    data-success={copy.emailCopied}
+    data-failure={copy.copyError}
+  >
+    <span>
+      <span class="flex items-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+          <path d="M0 0 H13 V4 H11 V2 H2 V11 H4 V13 H0 Z M5 5 H18 V18 H5 Z M7 7 V16 H16 V7 Z" />
+          <path d="M0 9 L2 7 L7 12 L16 2 L18 4 L7 16 Z" />
+        </svg>
+        <span role="status" aria-live="polite">{copy.copyEmail}</span>
+      </span>
+      <strong>{identity.email}</strong>
+    </span>
+  </button>
+  <a class="mail-link absolute flex items-center gap-2" href={'mailto:' + identity.email}>
+    {copy.openMail}<Arrow />
+  </a>
+</div>
+
+<style>
+  #copy-email strong { user-select: text; }
+  #copy-email.copied { background: var(--color-accent); border-color: var(--color-paper); }
+  #copy-email:not(.copied) path:last-child, #copy-email.copied path:first-child { display: none; }
+  .mail-link {
+    top: 18px;
+    right: 18px;
+    min-height: 42px;
+    padding-inline: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .mail-link:hover, .mail-link:focus-visible { background: var(--color-hover); }
+  @media (width < 960px) {
+    .mail-link { top: 3px; right: 10px; font-size: 13px; }
+  }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const button = document.querySelector<HTMLButtonElement>('#copy-email')!;
+    if (button.dataset.ready) return;
+    button.dataset.ready = 'true';
+    const status = button.querySelector<HTMLElement>('[role=status]')!;
+    const address = button.querySelector('strong')!;
+    const original = status.textContent;
+    let resetTimer: number;
+
+    button.addEventListener('click', async () => {
+      window.clearTimeout(resetTimer);
+      try {
+        await navigator.clipboard.writeText(address.innerText);
+        button.classList.add('copied');
+        status.textContent = button.dataset.success!;
+      } catch {
+        button.classList.remove('copied');
+        status.textContent = button.dataset.failure!;
+        window.getSelection()?.selectAllChildren(address);
+      }
+      resetTimer = window.setTimeout(() => {
+        status.textContent = original;
+        button.classList.remove('copied');
+      }, 2500);
+    });
+  });
+</script>

@@ -1,0 +1,44 @@
+# Dependencies, build output, and caches
+node_modules/
+dist/
+.astro/
+.vite/
+.cache/
+coverage/
+*.tsbuildinfo
+__pycache__/
+
+# Local tooling
+.serena/
+.playwright-mcp/
+.agents/
+.specify/
+
+# Environment and credentials
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Design exports and QA captures (docs/assets is required by Astro)
+/docs/wireframes/
+/docs/design-4b/
+/docs/qa/
+
+# Logs, temporary files, and OS metadata
+*.log
+*.log.*
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+tmp/
+temp/
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,46 @@
+---
+import { samples, type Copy } from '../i18n/translations';
+import { webLink } from '../lib/links';
+import Arrow from './Arrow.astro';
+interface Props { copy: Copy['demo'] }
+const { copy } = Astro.props;
+const initial = webLink(samples)!;
+---
+<div class="swiss builder">
+  <div class="half">
+    <div role="tablist" aria-label={copy.type} class="flex">
+      <button type="button" role="tab" aria-selected="true" id="web-tab" aria-controls="web-panel">{copy.web}</button>
+      <button type="button" role="tab" aria-selected="false" id="wa-tab" aria-controls="wa-panel" tabindex="-1">{copy.wa}</button>
+    </div>
+    <div role="tabpanel" id="web-panel" aria-labelledby="web-tab">
+      <label>{copy.url}<input name="url" type="text" inputmode="url" placeholder={samples.url} value={samples.url} autocomplete="off" spellcheck="false" /></label>
+      <div class="grid grid-cols-2 gap-4 min-[960px]:gap-6">
+        <label>{copy.source}<input name="source" placeholder={samples.source} value={samples.source} /></label>
+        <label>{copy.medium}<input name="medium" placeholder={samples.medium} value={samples.medium} /></label>
+      </div>
+      <label>{copy.campaign}<input name="campaign" placeholder={samples.campaign} value={samples.campaign} /></label>
+    </div>
+    <div role="tabpanel" id="wa-panel" aria-labelledby="wa-tab" hidden>
+      <label>{copy.phone}<input name="phone" type="tel" placeholder={samples.phone} value={samples.phone} autocomplete="off" /></label>
+      <label>{copy.message}<textarea name="message" rows="4" placeholder={copy.example}>{copy.example}</textarea></label>
+    </div>
+  </div>
+  <div class="half preview bg-tint flex flex-col justify-between">
+    <div>
+      <p id="preview-label" class="font-semibold uppercase text-secondary">{copy.preview}</p>
+      <output aria-labelledby="preview-label" class="block font-mono" data-url-error={copy.invalidUrl} data-phone-error={copy.invalidPhone}>{initial.replace(/([?&])/g, '\n$1')}</output>
+    </div>
+    <div class="flex items-center justify-between gap-3">
+      <button type="button" class="button solid" id="copy" data-success={copy.copied} data-error={copy.failed}>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+          <path d="M0 0 H13 V4 H11 V2 H2 V11 H4 V13 H0 Z M5 5 H18 V18 H5 Z M7 7 V16 H16 V7 Z"/>
+          <path d="M0 9 L2 7 L7 12 L16 2 L18 4 L7 16 Z"/>
+        </svg>
+        <span aria-live="polite">{copy.copy}</span>
+      </button>
+      <a class="link flex items-center gap-2.5" id="test" href={initial} target="_blank" rel="noopener noreferrer">{copy.test}<Arrow /></a>
+    </div>
+    <p role="alert" hidden></p>
+  </div>
+</div>
+<script src="../scripts/builder.ts"></script>

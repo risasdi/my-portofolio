@@ -1,0 +1,64 @@
+---
+import Arrow from '../components/Arrow.astro';
+import { identity, translations, type Locale } from '../i18n/translations';
+import Capabilities from '../components/Capabilities.astro';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = translations[lang];
+---
+<section class="approach">
+  <div class="page-title">
+    <p class="index">01 — {t.profileLabel}</p>
+    <h1>{t.aboutTitle}</h1>
+  </div>
+  <div class="swiss profile-info">
+    <p class="availability">{t.status}</p>
+    <p class="lead text-secondary">{t.approach}</p>
+    <div class="profile-actions flex items-center flex-wrap gap-6">
+      <a class="button outline-button" href={identity.cv} download data-astro-reload>{t.download}<span aria-hidden="true">↓</span></a>
+      <a class="link inline-flex items-center gap-2" href={identity.linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn<Arrow /></a>
+    </div>
+  </div>
+  <div class="swiss principles">
+    {t.principles.map(([principle, detail], i) => (
+      <div class="half border-t">
+        <h2 class="role-label"><span class="text-accent">0{i+1} / </span>{principle}</h2>
+        <p class="text-secondary">{detail}</p>
+      </div>
+    ))}
+  </div>
+</section>
+<section id="experience" class="block-section">
+  <div class="swiss section-heading">
+    <p class="index">02 — {t.workLabel}</p>
+    <h2>{t.experienceTitle}</h2>
+  </div>
+  <div class="jobs border-t">
+    {t.experience.map((job, i) => (
+      <details open={i === 0} class="border-b border-line">
+        <summary class="swiss">
+          <span class="period">{job.period}</span>
+          <span class="job-heading">
+            <strong>{job.role}</strong>
+            <span class="text-secondary">{job.company} · {job.city}</span>
+          </span>
+          <span class="disclosure" aria-hidden="true"></span>
+        </summary>
+        <div class="swiss"><p class="text-secondary">{job.summary}</p></div>
+      </details>
+    ))}
+  </div>
+</section>
+<section class="credentials swiss">
+  <h2 class="role-label">{t.credentialsTitle}</h2>
+  <dl class="border-t">
+    {t.credentials.map(item => (
+      <div class="border-b border-line">
+        <dt class="font-semibold">{item.name}</dt>
+        <dd class="text-secondary">{item.issuer}</dd>
+        <dd class="text-secondary">{item.date}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+<Capabilities copy={t} />

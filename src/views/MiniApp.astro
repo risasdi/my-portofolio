@@ -1,0 +1,24 @@
+---
+import { identity as me, translations, type Locale } from '../i18n/translations';
+import Builder from '../components/Builder.astro';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = translations[lang];
+---
+<div class="page-title">
+  <p class="index">02 — {t.sections[1]}</p>
+  <h1>{me.builder}</h1>
+  <p class="demo-intro text-secondary">{t.demo.intro}</p>
+</div>
+<Builder copy={t.demo} />
+<section class="swiss guide">
+  <h2>{t.guide}</h2>
+  <ol>
+    {t.steps.map((step, i) => (
+      <li class="flex gap-6">
+        <span aria-hidden="true" class="text-accent font-medium">0{i+1}</span>
+        <p class="text-secondary">{step}</p>
+      </li>
+    ))}
+  </ol>
+</section>
